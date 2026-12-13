@@ -352,7 +352,7 @@ export function TemperaturePlot({
             type="monotone"
             dataKey="value"
             name={t("Temperature (°C)")}
-            stroke="#118462"
+            stroke="var(--chart-pass)"
             strokeWidth={2}
             isAnimationActive={false}
           />

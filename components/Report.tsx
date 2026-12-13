@@ -2,7 +2,7 @@ import { CheckRows, TaskEvidence } from "./ops/Workflow";
 import { useOps } from "./ops/context";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 import { type Inspection, type Alert, passed, severityLabel } from "@/lib/demo";
 import { useLanguage } from "./Language";
 export default function Report({
@@ -23,10 +23,7 @@ export default function Report({
   return createPortal(
     <article className="print-report">
       <header>
-        <span className="report-brand">
-          <ShieldCheck size={27} />
-          SAFORA
-        </span>
+        <BrandLogo />
         <h1>{t("Food safety inspection report")}</h1>
         <p>{i.id}</p>
       </header>

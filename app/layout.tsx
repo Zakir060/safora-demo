@@ -1,11 +1,13 @@
 import { LanguageProvider } from "@/components/Language";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
+export const viewport: Viewport = { themeColor: "#041B18" };
+
 export const metadata: Metadata = {
   title: "SAFORA | Food safety management",
   description:
-    "Explore bilingual digital food safety inspections, in-app alerts, and branch reports in the SAFORA university prototype.",
+    "Explore the bilingual SAFORA demo for restaurant inspections, inventory, equipment, and corrective actions across branches.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

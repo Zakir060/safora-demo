@@ -46,66 +46,10 @@ import {
   dayKey,
   compliance,
 } from "@/lib/demo";
+import BrandLogo from "./BrandLogo";
 import { MiniTable, Empty, Pill } from "./UI";
 
-function ShieldArt() {
-  return (
-    <svg
-      className="shield-art"
-      viewBox="0 0 510 170"
-      fill="none"
-      aria-hidden="true"
-      preserveAspectRatio="xMaxYMid slice"
-    >
-      <defs>
-        <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-          <path d="M22 0H0V22" stroke="#92ebc2" strokeWidth=".6" opacity=".2" />
-        </pattern>
-        <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#5ee3a6" stopOpacity=".34" />
-          <stop offset="1" stopColor="#21af84" stopOpacity=".09" />
-        </linearGradient>
-      </defs>
-      <rect width="510" height="170" fill="url(#grid)" />
-      <g stroke="#73ddb4" opacity=".26" transform="rotate(-23 360 90)">
-        {Array.from({ length: 14 }, (_, n) => (
-          <ellipse
-            key={n}
-            cx="352"
-            cy="85"
-            rx={64 + n * 13}
-            ry={40 + n * 8}
-            strokeWidth=".8"
-          />
-        ))}
-      </g>
-      <g stroke="#84e6bc" strokeWidth="1" opacity=".8">
-        <path d="M273 48v-8h8m105 0h8v8m0 79v8h-8m-105 0h-8v-8" />
-        <path d="M236 81h7m-3.5-3.5v7m201-52h7m-3.5-3.5v7m-35 90h7m-3.5-3.5v7" />
-      </g>
-      <path
-        d="M334 33c13 9 25 13 43 17v31c0 25-20 43-43 54-24-11-43-29-43-54V50c18-4 30-8 43-17Z"
-        fill="#164f49"
-        stroke="#7ce8b7"
-        strokeWidth="1.4"
-      />
-      <path
-        d="M334 41c10 7 23 12 36 15v26c0 20-16 36-36 46-20-10-36-26-36-46V56c13-3 26-8 36-15Z"
-        fill="url(#plate)"
-        stroke="#71d9ac"
-        strokeWidth=".8"
-      />
-      <path
-        d="m316 84 12 12 25-27"
-        stroke="#a4f5c8"
-        strokeWidth="6.5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-const chartColors = ["#119a73", "#ed997a"];
+const chartColors = ["var(--chart-pass)", "var(--chart-fail)"];
 function TinyBars({ values, color }: { values: number[]; color: string }) {
   return (
     <div className="tiny-bars" aria-hidden="true">
@@ -198,7 +142,7 @@ export default function Dashboard({
       color: "mint",
       note: "Submitted today",
       values: activity.map((x) => x.total),
-      bar: "#159c77",
+      bar: "var(--emerald)",
     },
     {
       label: "Active alerts",
@@ -223,16 +167,18 @@ export default function Dashboard({
       label: "Compliance rate",
       value: percent(compliance(records)),
       icon: ShieldCheck,
-      color: "lilac",
+      color: "mint",
       note: "Inspections passed",
       values: activity.map((x) => (x.total ? (x.Passed / x.total) * 100 : 0)),
-      bar: "#9a8ec2",
+      bar: "var(--green)",
     },
   ];
   return (
     <div className="dashboard">
       <section className="hero">
-        <ShieldArt />
+        <div className="hero-signature" aria-hidden="true">
+          <BrandLogo variant="symbol" decorative />
+        </div>
         <div className="hero-copy">
           <div className="hero-label">
             <span /> {t("OPERATIONS CENTER")}{" "}
@@ -320,8 +266,8 @@ export default function Dashboard({
               >
                 <defs>
                   <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#35b78d" stopOpacity=".25" />
-                    <stop offset="100%" stopColor="#35b78d" stopOpacity=".01" />
+                    <stop offset="0%" stopColor="var(--emerald)" stopOpacity=".25" />
+                    <stop offset="100%" stopColor="var(--emerald)" stopOpacity=".01" />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -331,7 +277,7 @@ export default function Dashboard({
                 />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 10, fill: "#72818e" }}
+                  tick={{ fontSize: 10, fill: "var(--muted)" }}
                   tickLine={false}
                   axisLine={false}
                   tickMargin={9}
@@ -342,7 +288,7 @@ export default function Dashboard({
                   axisLine={false}
                   tickLine={false}
                   allowDecimals={false}
-                  tick={{ fontSize: 10, fill: "#72818e" }}
+                  tick={{ fontSize: 10, fill: "var(--muted)" }}
                   tickCount={5}
                 />
                 <Tooltip
@@ -356,7 +302,7 @@ export default function Dashboard({
                   type="monotone"
                   dataKey="Passed"
                   name={t("Passed")}
-                  stroke="#0c9c74"
+                  stroke="var(--chart-pass)"
                   strokeWidth={2.6}
                   fill="url(#area)"
                   dot={{ r: 3, fill: "white", strokeWidth: 2 }}
@@ -366,7 +312,7 @@ export default function Dashboard({
                   type="monotone"
                   dataKey="Failed"
                   name={t("Failed")}
-                  stroke="#e59877"
+                  stroke="var(--chart-fail)"
                   strokeWidth={2}
                   strokeDasharray="5 4"
                   fill="transparent"
@@ -510,7 +456,7 @@ export default function Dashboard({
       </section>
       <OperationsSummary />
       <div className="dashboard-footer">
-        <span>{t("SAFORA · Food safety workspace")}</span>
+        <span>{t("Smart Control.")} {t("Safer Food.")}</span>
         <span>
           <Clock3 size={12} /> {t("Local demo data")}{" "}
         </span>

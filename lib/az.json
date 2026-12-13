@@ -206,9 +206,6 @@
   "Inspect deliveries as they arrive.": "Məhsulları qəbul edərkən vəziyyətini yoxlayın.",
   "Check staff hygiene during food preparation.": "Yemək hazırlanarkən işçilərin gigiyena qaydalarına əməl etdiyini yoxlayın.",
   "Attach a photo to document your observation.": "Müşahidənizi sənədləşdirmək üçün foto əlavə edin.",
-  "Safer food.": "Daha təhlükəsiz qida.",
-  "Smarter control.": "Daha ağıllı nəzarət.",
-  "Digital food safety inspections, instant in-app alerts, and centralized branch management. All in one simple platform.": "Rəqəmsal qida təhlükəsizliyi yoxlamaları, operativ sistemdaxili xəbərdarlıqlar və filialların vahid platformadan idarə edilməsi.",
   "Food safety management": "Qida təhlükəsizliyinin idarə edilməsi",
   "Dashboard preview": "İdarəetmə panelinin önizləməsi",
   "Sample workspace": "Nümunə iş sahəsi",
@@ -233,7 +230,6 @@
   "The manager receives an in-app alert linked to the inspection.": "Menecer yoxlama ilə əlaqəli sistemdaxili xəbərdarlıq alır.",
   "Record the resolution": "Həll yolunu qeyd edin",
   "The manager records a corrective action. The inspection and resolution stay in history.": "Menecer düzəldici tədbiri qeyd edir. Yoxlamanın nəticəsi və görülmüş tədbir tarixçədə saxlanılır.",
-  "A local workspace for daily food safety inspections.": "Gündəlik qida təhlükəsizliyi yoxlamaları üçün yerli iş sahəsi.",
   "University project prototype": "Universitet layihəsinin prototipi",
   "Refrigerator adjusted and temperature rechecked.": "Soyuducu tənzimləndi və temperatur yenidən yoxlanıldı.",
   "Delivery reviewed with the supplier.": "Məhsulların qəbulu təchizatçı ilə birlikdə nəzərdən keçirildi.",
@@ -588,5 +584,8 @@
   "No inspections yet.": "Hələ yoxlama aparılmayıb.",
   "Replace all saved records and photo evidence across every module with fresh sample data.": "Bütün bölmələrdə saxlanılmış qeydləri və foto sübutları yeni nümunə məlumatları ilə əvəz edin.",
   "Replace all saved workspace records and photos with fresh samples?": "İş sahəsində saxlanılmış bütün qeydlər və fotolar yeni nümunələrlə əvəz edilsin?",
-  "The default refrigerator range is 0–5°C. Equipment settings let you change the demonstration limits.": "Soyuducunun standart temperatur aralığı 0–5°C-dir. Nümayiş üçün hədləri avadanlıq parametrlərində dəyişə bilərsiniz."
+  "The default refrigerator range is 0–5°C. Equipment settings let you change the demonstration limits.": "Soyuducunun standart temperatur aralığı 0–5°C-dir. Nümayiş üçün hədləri avadanlıq parametrlərində dəyişə bilərsiniz.",
+  "Smart Control.": "Ağıllı nəzarət.",
+  "Safer Food.": "Daha təhlükəsiz qida.",
+  "Manage daily inspections, stock, equipment, and corrective actions across every branch.": "Bütün filiallarda gündəlik yoxlamaları, ehtiyatları, avadanlığı və düzəldici tədbirləri idarə edin."
 }

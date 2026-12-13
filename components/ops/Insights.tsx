@@ -11,7 +11,8 @@ import {
   LineChart,
   Line,
 } from "recharts";
-import { Download, Printer, ShieldCheck } from "lucide-react";
+import BrandLogo from "../BrandLogo";
+import { Download, Printer } from "lucide-react";
 import {
   branches,
   dayKey,
@@ -147,7 +148,7 @@ function Chart({
                 <Line
                   dataKey="value"
                   name={t(unit)}
-                  stroke="#148763"
+                  stroke="var(--chart-pass)"
                   strokeWidth={2}
                   isAnimationActive={false}
                 />
@@ -155,7 +156,7 @@ function Chart({
                 <Bar
                   dataKey="value"
                   name={t(unit)}
-                  fill="#319879"
+                  fill="var(--chart-pass)"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={48}
                   isAnimationActive={false}
@@ -687,10 +688,7 @@ export function Reports() {
       {createPortal(
         <article className="print-report">
           <header>
-            <span className="report-brand">
-              <ShieldCheck />
-              SAFORA
-            </span>
+            <BrandLogo />
             <h1>{t(kind)}</h1>
             <p>
               {t(f.branch || "All branches")} · {f.from ? date(f.from) : "…"} –{" "}

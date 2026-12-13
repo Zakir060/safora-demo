@@ -9,7 +9,6 @@ import {
   SquareCheckBig,
   Truck,
   ChartNoAxesCombined,
-  ShieldCheck,
   ArrowUpRight,
   ArrowRight,
   ArrowDown,
@@ -24,6 +23,7 @@ import {
   Activity,
 } from "lucide-react";
 import { LanguageSwitch, useLanguage } from "./Language";
+import BrandLogo from "./BrandLogo";
 import { Pill } from "./UI";
 
 const features = [
@@ -102,13 +102,6 @@ const steps = [
     "The manager records a corrective action. The inspection and resolution stay in history.",
   ],
 ];
-function Brand() {
-  return (
-    <span className="public-brand">
-      <ShieldCheck aria-hidden="true" strokeWidth={2.3} /> SAFORA
-    </span>
-  );
-}
 function Preview() {
   const { t, percent, num } = useLanguage();
   const series = [7, 6, 9, 7, 10, 6, 10].map((passed, k) => ({
@@ -117,7 +110,6 @@ function Preview() {
   }));
   return (
     <figure className="preview-stage" aria-label={t("Dashboard preview")}>
-      <div className="preview-orbit" aria-hidden="true" />
       <div className="product-preview">
         <div className="preview-chrome">
           <span className="window-dots">
@@ -126,14 +118,13 @@ function Preview() {
             <i />
           </span>
           <span>
-            <ShieldCheck size={11} />
-            SAFORA
+            <BrandLogo />
           </span>
           <span className="window-edge" />
         </div>
         <div className="preview-body">
           <aside aria-hidden="true">
-            <ShieldCheck />
+            <BrandLogo variant="symbol" decorative />
             <i />
             <LayoutDashboard />
             <ClipboardCheck />
@@ -174,7 +165,7 @@ function Preview() {
                     <Area
                       type="monotone"
                       dataKey="passed"
-                      stroke="#169775"
+                      stroke="var(--chart-pass)"
                       strokeWidth={2.6}
                       fill="#e6f5ed"
                       isAnimationActive={false}
@@ -182,7 +173,7 @@ function Preview() {
                     <Area
                       type="monotone"
                       dataKey="failed"
-                      stroke="#d99472"
+                      stroke="var(--chart-fail)"
                       strokeDasharray="4 4"
                       fill="transparent"
                       isAnimationActive={false}
@@ -228,7 +219,7 @@ export default function Landing() {
       <header className="public-header">
         <div className="public-wrap">
           <a href="#top" aria-label="SAFORA">
-            <Brand />
+            <BrandLogo />
           </a>
           <nav>
             <a href="#features">{t("Features")}</a>
@@ -243,7 +234,6 @@ export default function Landing() {
       </header>
       <main id="top">
         <section className="public-hero">
-          <div className="hero-mesh" aria-hidden="true" />
           <div className="public-wrap">
             <div className="public-hero-copy">
               <div className="public-kicker">
@@ -251,11 +241,11 @@ export default function Landing() {
                 {t("Food safety management")}
               </div>
               <h1>
-                {t("Safer food.")} <em>{t("Smarter control.")}</em>
+                {t("Smart Control.")} <em>{t("Safer Food.")}</em>
               </h1>
               <p>
                 {t(
-                  "Digital food safety inspections, instant in-app alerts, and centralized branch management. All in one simple platform.",
+                  "Manage daily inspections, stock, equipment, and corrective actions across every branch.",
                 )}
               </p>
               <div className="public-hero-actions">
@@ -269,19 +259,20 @@ export default function Landing() {
                 </a>
               </div>
             </div>
-            <Preview />
+            <div className="hero-photo">
+              <Image
+                src="/kitchen-inspection.webp"
+                alt=""
+                width={850}
+                height={550}
+                sizes="(max-width: 760px) 100vw, 50vw"
+                preload
+              />
+            </div>
           </div>
         </section>
         <section className="public-problem public-wrap">
-          <div className="kitchen-photo">
-            <Image
-              src="/kitchen-inspection.webp"
-              alt=""
-              width={850}
-              height={550}
-              sizes="(max-width: 700px) 95vw, 44vw"
-            />
-          </div>
+          <Preview />
           <div className="problem-copy">
             <div className="section-mark" />
             <h2>{t("The limits of paper inspections")}</h2>
@@ -329,8 +320,8 @@ export default function Landing() {
       <footer className="public-footer">
         <div className="public-wrap">
           <div>
-            <Brand />
-            <p>{t("A local workspace for daily food safety inspections.")}</p>
+            <BrandLogo variant="on-dark" />
+            <p>{t("Smart Control.")} {t("Safer Food.")}</p>
           </div>
           <nav>
             <a href="#features">{t("Features")}</a>

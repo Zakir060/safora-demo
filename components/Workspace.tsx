@@ -1,4 +1,5 @@
 "use client";
+import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import { LanguageSwitch, useLanguage } from "./Language";
 
@@ -236,8 +237,9 @@ export default function Workspace() {
   if (!data || loadError)
     return (
       <main className="loading">
-        <ShieldCheck size={35} />
-        <h1>SAFORA</h1>
+        <h1>
+          <BrandLogo />
+        </h1>
         <p>
           {t(
             loadError
@@ -317,15 +319,10 @@ export default function Workspace() {
             onClick={() => setSidebar(false)}
           />
         )}
-        <aside className={"sidebar " + (sidebar ? "expanded" : "")}>
+        <aside id="workspace-navigation" className={"sidebar " + (sidebar ? "expanded" : "")}>
           <div className="brand">
             <Link href="/" className="brand-home" aria-label="SAFORA">
-              <span className="brand-shield">
-                <ShieldCheck size={36} strokeWidth={2.3} />
-              </span>
-              <span>
-                SAFORA<small>{t("FOOD SAFETY")}</small>
-              </span>
+              <BrandLogo variant="on-dark" />
             </Link>
             <button
               className="mobile-close"
@@ -356,6 +353,8 @@ export default function Workspace() {
             <div className="crumb">
               <button
                 className="mobile-menu iconbtn"
+                aria-controls="workspace-navigation"
+                aria-expanded={sidebar}
                 onClick={() => setSidebar(true)}
                 aria-label={t("Open navigation")}
               >
@@ -366,7 +365,7 @@ export default function Workspace() {
               <ChevronRight size={13} />
               <strong className="desktop-crumb">{t(titles[page])}</strong>
               <Link href="/" className="mobile-wordmark">
-                SAFORA <small>DEMO</small>
+                <BrandLogo variant="symbol" />
               </Link>
             </div>
             <div className="header-actions">
